@@ -1,6 +1,6 @@
 import { Modal, ModalHeader, ModalBody, ModalFooter, Button } from 'reactstrap';
 import { useAtom } from 'jotai';
-import { walletErrorAtom } from '../atoms/walletAtoms';
+import { walletErrorAtom } from '../../atoms/walletAtoms';
 
 export default function WalletErrorModal() {
   const [error, setError] = useAtom(walletErrorAtom);
