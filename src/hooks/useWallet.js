@@ -2,12 +2,13 @@ import { useCallback, useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { ethers } from 'ethers';
 import detectEthereumProvider from '@metamask/detect-provider';
-import { accountAtom, chainIdAtom, walletErrorAtom } from '../atoms/walletAtoms';
+import { accountAtom, chainIdAtom, walletErrorAtom, justConnectedAtom } from '../atoms/walletAtoms';
 
 export function useWallet() {
   const [account, setAccount] = useAtom(accountAtom);
   const [chainId, setChainId] = useAtom(chainIdAtom);
   const [error, setError] = useAtom(walletErrorAtom);
+  const [, setJustConnected] = useAtom(justConnectedAtom);
 
   const connect = useCallback(async () => {
     setError(null);
@@ -22,6 +23,7 @@ export function useWallet() {
       const net = await provider.getNetwork();
       setAccount(accounts.length ? accounts[0] : null);
       setChainId('0x' + net.chainId.toString(16));
+      setJustConnected(true);
     } catch (err) {
       // 4001 = user rejected; -32002 = request pending
       if (err.code === 4001) setError('Connection rejected by user.');
