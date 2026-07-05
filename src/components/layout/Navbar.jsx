@@ -28,19 +28,26 @@ function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          {/* Tablet + Desktop Navigation */}
+          <div className="hidden md:flex md:items-center md:space-x-4 lg:space-x-8">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-sapphire-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-300 relative group"
+                className="text-sapphire-700 hover:text-primary-600 md:px-2 lg:px-3 py-2 text-xs lg:text-sm font-medium transition-colors duration-300 relative group"
               >
                 {item.name}
                 <span className="absolute inset-x-0 bottom-0 h-0.5 bg-gradient-to-r from-primary-500 to-primary-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
               </Link>
             ))}
-            <ConnectWalletButton />
+            {/* Tablet: compact button, hidden on desktop */}
+            <div className="md:flex lg:hidden">
+              <ConnectWalletButton variant="tablet" />
+            </div>
+            {/* Desktop: full button, hidden on tablet */}
+            <div className="hidden lg:flex">
+              <ConnectWalletButton variant="desktop" />
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -70,7 +77,8 @@ function Navbar() {
                 </Link>
               ))}
               <ConnectWalletButton
-                className="block mx-2 mt-2 px-3 py-2 text-base font-medium btn w-auto"
+                variant="mobile"
+                className="mx-2 mt-2"
                 onClick={() => setIsOpen(false)}
               />
             </div>

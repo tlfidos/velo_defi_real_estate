@@ -1,5 +1,5 @@
 export const CONNECT_WALLET_VARIANTS = {
   desktop: 'btn',
-  mobile: 'block mx-2 mt-2 px-3 py-2 text-base font-medium btn w-auto',
-  tablet: 'btn btn-md mx-3',
+  tablet:  'btn px-3 py-1.5 text-xs',
+  mobile:  'btn flex w-full justify-center py-2.5 text-base',
 };
