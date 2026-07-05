@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
-import ConnectWalletButton from '../ConnectWalletButton/ConnectWalletButton';
+import ConnectWalletButton from '../ConnectWallet/ConnectWalletButton';
+import WalletControls from '../ConnectWallet/WalletControls';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,6 +48,7 @@ function Navbar() {
             {/* Desktop: full button, hidden on tablet */}
             <div className="hidden lg:flex">
               <ConnectWalletButton variant="desktop" />
+              <WalletControls />
             </div>
           </div>
 
@@ -81,6 +83,7 @@ function Navbar() {
                 className="mx-2 mt-2"
                 onClick={() => setIsOpen(false)}
               />
+              <WalletControls />
             </div>
           </div>
         )}
