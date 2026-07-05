@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { ethers } from 'ethers';
 import detectEthereumProvider from '@metamask/detect-provider';
-import { accountAtom, chainIdAtom, walletErrorAtom } from './walletAtoms';
+import { accountAtom, chainIdAtom, walletErrorAtom } from '../atoms/walletAtoms';
 
 export function useWallet() {
   const [account, setAccount] = useAtom(accountAtom);
