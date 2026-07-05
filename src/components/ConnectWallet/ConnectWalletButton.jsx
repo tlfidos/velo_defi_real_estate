@@ -1,8 +1,6 @@
 import { useWallet } from '../../hooks/useWallet';
 import { CONNECT_WALLET_VARIANTS } from './ConnectWalletVariants';
 
-const shorten = (addr) => `${addr.slice(0, 6)}…${addr.slice(-4)}`;
-
 export default function ConnectWalletButton({
   variant = 'desktop',   // 'desktop' | 'mobile' | 'tablet'
   className = '',         // optional
@@ -29,7 +27,7 @@ export default function ConnectWalletButton({
         aria-label={account ? `Connected wallet ${account}` : 'Connect wallet'}
         {...rest}
       >
-        {account ? shorten(account) : 'Connect'}
+        Connect
       </button>
       {error && <p role="alert" className="text-danger mt-2">{error}</p>}
     </>
