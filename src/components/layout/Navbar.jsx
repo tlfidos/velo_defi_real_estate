@@ -42,11 +42,12 @@ function Navbar() {
               </Link>
             ))}
             {/* Tablet: compact button, hidden on desktop */}
-            <div className="md:flex lg:hidden">
+            <div className="md:flex lg:hidden items-center gap-2">
               <ConnectWalletButton variant="tablet" />
+              <WalletControls />
             </div>
             {/* Desktop: full button, hidden on tablet */}
-            <div className="hidden lg:flex">
+            <div className="hidden lg:flex items-center gap-2">
               <ConnectWalletButton variant="desktop" />
               <WalletControls />
             </div>
@@ -83,7 +84,9 @@ function Navbar() {
                 className="mx-2 mt-2"
                 onClick={() => setIsOpen(false)}
               />
-              <WalletControls />
+              <div className="mx-2 mt-1">
+                <WalletControls />
+              </div>
             </div>
           </div>
         )}
